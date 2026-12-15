@@ -171,8 +171,17 @@ RELAY_HDRS := $(wildcard $(RELAY_DIR)/*.h)
 
 BATS_DIR = ../bats
 BATS_LINE_BIN = $(OBJ_DIR)/bats_line
+BATS_LINE_HDRS = \
+	apps/bats_line/bats_line_internal.h \
+	apps/bats_line/psi_line.h
 BATS_LINE_SRCS = \
 	apps/bats_line/bats_line.c \
+	apps/bats_line/bats_line_net.c \
+	apps/bats_line/bats_line_precode.c \
+	apps/bats_line/bats_line_source.c \
+	apps/bats_line/bats_line_relay_io.c \
+	apps/bats_line/bats_line_relay.c \
+	apps/bats_line/bats_line_dest.c \
 	$(BATS_DIR)/field.c \
 	$(BATS_DIR)/source.c \
 	$(BATS_DIR)/dest.c \
@@ -192,8 +201,8 @@ wire-relay: $(RELAY_BIN)
 
 bats-line: $(BATS_LINE_BIN)
 
-$(BATS_LINE_BIN): $(BATS_LINE_SRCS) | $(OBJ_DIR)
-	$(CC) -std=c11 -Wall -Wextra -O3 -I$(BATS_DIR) -I../buffer-management-module/include -o $@ $(BATS_LINE_SRCS) ../buffer-management-module/src/circular_buffer.c -pthread -lm
+$(BATS_LINE_BIN): $(BATS_LINE_SRCS) $(BATS_LINE_HDRS) | $(OBJ_DIR)
+	$(CC) -std=c11 -Wall -Wextra -O3 -Iapps/bats_line -I$(BATS_DIR) -I../buffer-management-module/include -o $@ $(BATS_LINE_SRCS) ../buffer-management-module/src/circular_buffer.c -pthread -lm
 
 # TEST ONLY: Phase-0 HOL baseline (inline RX on the recv thread).
 wire-relay-hol-baseline: $(OBJ_DIR)/wire_relay_hol_baseline

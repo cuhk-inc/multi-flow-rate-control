@@ -179,6 +179,13 @@ def sync_and_build() -> None:
     )
     app_files = [
         str(APP_DIR / "bats_multipath.c"),
+        str(APP_DIR / "bats_mp_internal.h"),
+        str(APP_DIR / "bats_mp_net.c"),
+        str(APP_DIR / "bats_mp_precode.c"),
+        str(APP_DIR / "bats_mp_source.c"),
+        str(APP_DIR / "bats_mp_relay_io.c"),
+        str(APP_DIR / "bats_mp_relay.c"),
+        str(APP_DIR / "bats_mp_dest.c"),
         str(APP_DIR / "raw_dscp_xfer.c"),
         str(APP_DIR / "psi_default.h"),
         str(APP_DIR / "psi_6hop_k512.txt"),
